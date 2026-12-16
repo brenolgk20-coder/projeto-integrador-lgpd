@@ -15,7 +15,7 @@ button{margin-top:20px;width:100%;padding:12px;background:#10b981;color:#0f172a;
 <p>Relate vazamentos de dados, falhas de segurança ou atividades suspeitas com sigilo garantido.</p>
 {% if protocolo %}<div class="alerta"><strong>Denúncia registrada com sucesso!</strong><br>Guarde seu protocolo:<h2 style="margin:10px 0;color:#34d399">{{ protocolo }}</h2></div>{% endif %}
 <form method="POST">{% csrf_token %}
-<div class="check-group"><input type="checkbox" id="anonima" name="anonima" checked onchange="toggleId()"><label for="anonima" style="display:inline;color:#34d399"> Manter denºncia 100% anônima (Princípio da Minimização)</label></div>
+<div class="check-group"><input type="checkbox" id="anonima" name="anonima" checked onchange="toggleId()"><label for="anonima" style="display:inline;color:#34d399"> Manter denúncia 100% anônima (Princípio da Minimização)</label></div>
 <div id="dados-op" style="display:none"><label>Seu Nome (Será ofuscado no banco):</label><input type="text" name="nome"><label>E-mail ou Telefone (Será ofuscado):</label><input type="text" name="contato"></div>
 <label>Seu vínculo:</label><select name="perfil"><option value="colaborador">Colaborador</option><option value="parceiro">Parceiro / Prestador</option><option value="terceiro">Terceiro / Público Externo</option></select>
 <label>Tipo de ocorrência:</label><select name="categoria"><option value="vazamento">Incidente de Vazamento de Dados</option><option value="pratica_inadequada">Prática Inadequada de Segurança</option><option value="atividade_suspeita">Atividade Suspeita</option></select>
