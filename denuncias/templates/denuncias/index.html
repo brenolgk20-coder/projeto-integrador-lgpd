@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head><meta charset="UTF-8"><title>Canal Seguro LGPD</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:#f8fafc;padding:30px}.container{max-width:650px;margin:auto;background:#1e293b;padding:25px;border-radius:10px;border:1px solid #334155}
+h1{color:#38bdf8;margin-top:0}.nav{margin-bottom:20px;display:flex;gap:15px}.nav a{color:#94a3b8;text-decoration:none;font-weight:bold}.nav a:hover{color:#38bdf8}
+label{display:block;margin-top:15px;font-weight:bold}input[type="text"],select,textarea{width:100%;padding:10px;margin-top:5px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fff;box-sizing:border-box}
+.check-group{margin-top:15px;background:#0f172a;padding:12px;border-radius:6px;border:1px solid #10b981}
+button{margin-top:20px;width:100%;padding:12px;background:#10b981;color:#0f172a;font-weight:bold;border:none;border-radius:6px;cursor:pointer;font-size:16px}
+.alerta{background:#064e3b;border:1px solid #10b981;padding:15px;border-radius:6px;margin-bottom:20px}.lgpd-nota{font-size:12px;color:#94a3b8;margin-top:15px}
+</style>
+<script>function toggleId(){document.getElementById('dados-op').style.display=document.getElementById('anonima').checked?'none':'block'}</script>
+</head><body><div class="container">
+<div class="nav"><a href="/">Registrar Denúncia</a><a href="/consultar/">Consultar Protocolo</a><a href="/api/denuncias/">API JSON</a><a href="/admin/">Área do DPO</a></div>
+<h1>Canal de Denúncias LGPD</h1>
+<p>Relate vazamentos de dados, falhas de segurança ou atividades suspeitas com sigilo garantido.</p>
+{% if protocolo %}<div class="alerta"><strong>Denúncia registrada com sucesso!</strong><br>Guarde seu protocolo:<h2 style="margin:10px 0;color:#34d399">{{ protocolo }}</h2></div>{% endif %}
+<form method="POST">{% csrf_token %}
+<div class="check-group"><input type="checkbox" id="anonima" name="anonima" checked onchange="toggleId()"><label for="anonima" style="display:inline;color:#34d399"> Manter denºncia 100% anônima (Princípio da Minimização)</label></div>
+<div id="dados-op" style="display:none"><label>Seu Nome (Será ofuscado no banco):</label><input type="text" name="nome"><label>E-mail ou Telefone (Será ofuscado):</label><input type="text" name="contato"></div>
+<label>Seu vínculo:</label><select name="perfil"><option value="colaborador">Colaborador</option><option value="parceiro">Parceiro / Prestador</option><option value="terceiro">Terceiro / Público Externo</option></select>
+<label>Tipo de ocorrência:</label><select name="categoria"><option value="vazamento">Incidente de Vazamento de Dados</option><option value="pratica_inadequada">Prática Inadequada de Segurança</option><option value="atividade_suspeita">Atividade Suspeita</option></select>
+<label>Descrição detalhada:</label><textarea name="descricao" rows="5" required></textarea>
+<button type="submit">Enviar Relato Seguro</button></form>
+<p class="lgpd-nota">Conformidade LGPD (Lei nº 13.709/2018): Não coletamos IP nem metadados do navegador.</p>
+</div></body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head><meta charset="UTF-8"><title>Consultar Protocolo</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:#f8fafc;padding:30px}.container{max-width:650px;margin:auto;background:#1e293b;padding:25px;border-radius:10px;border:1px solid #334155}
+h1{color:#38bdf8;margin-top:0}.nav{margin-bottom:20px;display:flex;gap:15px}.nav a{color:#94a3b8;text-decoration:none;font-weight:bold}
+input[type="text"]{width:100%;padding:10px;margin-top:10px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fff;box-sizing:border-box}
+button{margin-top:15px;width:100%;padding:12px;background:#38bdf8;color:#0f172a;font-weight:bold;border:none;border-radius:6px;cursor:pointer}
+.resultado{margin-top:20px;background:#0f172a;padding:15px;border-radius:6px;border-left:4px solid #38bdf8}.erro{margin-top:20px;background:#7f1d1d;padding:12px;border-radius:6px}
+</style></head><body><div class="container">
+<div class="nav"><a href="/">Registrar Denúncia</a><a href="/consultar/">Consultar Protocolo</a><a href="/api/denuncias/">API JSON</a><a href="/admin/">Área do DPO</a></div>
+<h1>Acompanhar Denúncia</h1>
+<form method="GET"><input type="text" name="protocolo" value="{{ protocolo_buscado }}" placeholder="Digite o código do protocolo" required><button type="submit">Consultar Status</button></form>
+{% if erro %}<div class="erro">{{ erro }}</div>{% endif %}
+{% if denuncia %}<div class="resultado">
+<p><strong>Protocolo:</strong> {{ denuncia.protocolo }}</p>
+<p><strong>Status Atual:</strong> <span style="color:#34d399;font-weight:bold">{{ denuncia.get_status_display }}</span></p>
+<p><strong>Categoria:</strong> {{ denuncia.get_categoria_display }}</p>
+<p><strong>Data de Registro:</strong> {{ denuncia.criado_em|date:"d/m/Y H:i" }}</p>
+</div>{% endif %}
+</div></body></html>
